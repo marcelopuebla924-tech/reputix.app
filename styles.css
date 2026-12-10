@@ -2450,3 +2450,21 @@ select option, select optgroup {
     padding: 10px 0 !important;
   }
 }
+
+
+/* Keep the Messages module as the single outer card; its inner sections stay frameless. */
+#privateSpace .private-module-grid > article.private-messages-tile {
+  border: 1px solid rgba(75, 143, 184, .28) !important;
+  border-radius: 14px !important;
+  padding: 14px !important;
+  background: rgba(7, 22, 39, .28) !important;
+  box-shadow: none !important;
+}
+#privateSpace .private-messages-tile #privateMessagesContent > .message-compose,
+#privateSpace .private-messages-tile #privateMessagesContent > .message-inbox,
+#privateSpace .private-messages-tile #privateMessagesContent > .message-thread {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
