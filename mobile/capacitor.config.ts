@@ -5,9 +5,6 @@ const config: CapacitorConfig = {
   appName: 'Reputix',
   webDir: 'www',
   bundledWebRuntime: false,
-  ios: {
-    contentInset: 'automatic'
-  },
   android: {
     allowMixedContent: false
   }
