@@ -1,0 +1,102 @@
+name: Build Reputix signed Android App Bundle
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-release-aab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check release signing secrets
+        shell: bash
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$RELEASE_KEYSTORE_BASE64" || -z "$RELEASE_STORE_PASSWORD" || -z "$RELEASE_KEY_ALIAS" || -z "$RELEASE_KEY_PASSWORD" ]]; then
+            echo "::error::Release signing secrets are not configured. Follow mobile/ANDROID-PLAY-RELEASE.md first."
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mobile/package.json
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: npm install --no-audit --no-fund
+
+      - name: Build Reputix web bundle
+        working-directory: mobile
+        run: npm run build:web
+
+      - name: Generate Android project
+        working-directory: mobile
+        run: npx cap add android
+
+      - name: Sync Android project
+        working-directory: mobile
+        run: npx cap sync android
+
+      - name: Restore protected upload key
+        shell: bash
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/reputix-upload-key.jks"
+          chmod 600 "$RUNNER_TEMP/reputix-upload-key.jks"
+          test -s "$RUNNER_TEMP/reputix-upload-key.jks"
+
+      - name: Configure release signing
+        working-directory: mobile
+        env:
+          RELEASE_STORE_FILE: ${{ runner.temp }}/reputix-upload-key.jks
+        run: node scripts/configure-release-signing.cjs
+
+      - name: Build signed Android App Bundle
+        working-directory: mobile/android
+        env:
+          RELEASE_STORE_FILE: ${{ runner.temp }}/reputix-upload-key.jks
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon bundleRelease
+
+      - name: Verify signed App Bundle
+        working-directory: mobile/android
+        run: |
+          set -euo pipefail
+          BUNDLE="app/build/outputs/bundle/release/app-release.aab"
+          test -s "$BUNDLE"
+          jarsigner -verify -verbose -certs "$BUNDLE" >/dev/null
+          echo "Signed Reputix AAB verified."
+
+      - name: Upload signed AAB for manual Play Console submission
+        uses: actions/upload-artifact@v4
+        with:
+          name: reputix-android-play-aab
+          path: mobile/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 7
