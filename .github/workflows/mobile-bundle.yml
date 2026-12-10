@@ -1,0 +1,41 @@
+name: Reputix mobile bundle
+
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "mapa.html"
+      - "app.js"
+      - "checkout.js"
+      - "styles.css"
+      - "assets/**"
+      - "business/**"
+      - "mobile/**"
+      - ".github/workflows/mobile-bundle.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-web-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Assemble local mobile web bundle
+        run: node mobile/scripts/build-mobile-web.cjs
+      - name: Verify required app routes and assets
+        run: |
+          test -s mobile/www/index.html
+          test -s mobile/www/mapa.html
+          test -s mobile/www/app.js
+          test -s mobile/www/checkout.js
+          test -s mobile/www/styles.css
+          test -d mobile/www/assets
+          test -d mobile/www/business
+          echo "Reputix mobile web bundle passed."
