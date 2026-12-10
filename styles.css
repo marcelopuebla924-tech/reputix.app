@@ -2388,7 +2388,7 @@ select option, select optgroup {
 /* REPUTIX UI POLISH — reduce nested frames in the signed-in workspace.
    Keep one clear outer surface; remove decorative blue boxes inside it. */
 #ownerArea > .owner-panel {
-  border: 0 !important;
+  border: 1px solid rgba(75, 143, 184, .28) !important;
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
