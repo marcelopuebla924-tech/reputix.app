@@ -50,6 +50,12 @@ Test on a real Android phone:
 7. Checkout and payment hand-off; do not use live payment details during QA.
 8. Android back navigation, keyboard, safe areas, links, and network-loss recovery.
 
-## Later release gates
+## Prepare a signed Google Play App Bundle
 
-After Android QA, prepare app icon and splash screen, privacy disclosures, permissions, Play Console metadata, signing key and signed AAB. Do not commit signing credentials to GitHub. iOS is explicitly deferred to a later phase and will require macOS/Xcode.
+See [ANDROID-PLAY-RELEASE.md](./ANDROID-PLAY-RELEASE.md) for the protected upload-key procedure and GitHub Actions secrets. The manual workflow `.github/workflows/android-release-aab.yml` builds and verifies a signed `.aab` only after all four signing secrets are configured. It does not publish to Google Play.
+
+Never commit a keystore, passwords, Base64 keystore content, service-role keys, or other secrets. Keep an encrypted offline backup of the upload key. Do not generate a replacement key for an existing Play app without checking Play App Signing recovery procedures.
+
+## Remaining release gates
+
+Complete Google Play Console enrollment, app icon and screenshots, public privacy policy, Data safety form, content rating, target audience, permissions review, required testing tracks, and the current Play target-API requirements before submission. iOS is explicitly deferred to a later phase and will require macOS/Xcode.
