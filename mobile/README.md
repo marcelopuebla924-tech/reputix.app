@@ -1,6 +1,6 @@
 # Reputix Android first
 
-This folder packages the existing Reputix experience as an Android app first, using Capacitor. iPhone work is deferred until the Android version is tested and stable.
+This folder packages the existing Reputix experience as an Android app first, using Capacitor. iPhone support is deliberately excluded from the initial build; the current target is this Android phone.
 
 ## Safety and scope
 
