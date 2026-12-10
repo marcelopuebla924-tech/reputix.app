@@ -2383,3 +2383,85 @@ select option, select optgroup {
 
 /* Keep the Reputix AI agents admin panel hidden until admin auth is confirmed. */
 #adminAiAgentsPanel[hidden]{display:none!important}
+
+
+/* REPUTIX UI POLISH — reduce nested frames in the signed-in workspace.
+   Keep one clear outer surface; remove decorative blue boxes inside it. */
+#ownerArea > .owner-panel {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: clamp(12px, 2vw, 22px) !important;
+}
+#privateSpace {
+  border: 1px solid rgba(75, 143, 184, .28) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(145deg, rgba(7, 22, 39, .96), rgba(4, 12, 23, .98)) !important;
+  box-shadow: none !important;
+}
+#privateSpace .private-area-groups {
+  gap: 26px !important;
+}
+#privateSpace .private-module-group {
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#privateSpace .private-module-group + .private-module-group {
+  padding-top: 22px !important;
+  border-top: 1px solid rgba(133, 164, 190, .14) !important;
+}
+#privateSpace .private-module-heading {
+  margin: 0 0 14px !important;
+  padding: 0 0 10px !important;
+  border-bottom: 1px solid rgba(133, 164, 190, .14) !important;
+}
+#privateSpace .private-module-grid {
+  gap: 10px 18px !important;
+}
+#privateSpace .private-module-grid > article.private-tile,
+#privateSpace .private-module-grid > article.private-tile.private-wide {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 12px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(133, 164, 190, .12) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#privateSpace .private-module-grid > article.private-tile.private-wide {
+  grid-column: 1 / -1 !important;
+}
+#privateSpace .private-tile h3 {
+  color: #f2f7fc !important;
+}
+#privateSpace .private-tile p {
+  color: #aabbd0 !important;
+}
+@media (max-width: 600px) {
+  #ownerArea > .owner-panel {
+    padding: 10px 4px !important;
+  }
+  #privateSpace {
+    padding: 12px !important;
+    border-radius: 15px !important;
+  }
+  #privateSpace .private-area-groups {
+    gap: 20px !important;
+  }
+  #privateSpace .private-module-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 6px !important;
+  }
+  #privateSpace .private-module-grid > article.private-tile,
+  #privateSpace .private-module-grid > article.private-tile.private-wide {
+    grid-column: 1 / -1 !important;
+    padding: 10px 0 !important;
+  }
+}
