@@ -14,15 +14,17 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Test AI agent GitHub context safety contract
         run: node --test tests/agent-github-context-contract.test.cjs
       - name: Test Reputix experience design contract
         run: node --test tests/reputix-experience-design.test.cjs
+      - name: Test global reduced-motion support
+        run: node --test tests/reduced-motion-css.test.cjs
       - name: Install Playwright
         run: |
           npm install --no-save playwright
@@ -42,7 +44,7 @@ jobs:
         run: node tests/smoke.spec.cjs
       - name: Upload design review screenshots
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: reputix-design-preview
           path: artifacts/reputix-preview/*.png
