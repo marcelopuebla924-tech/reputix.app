@@ -2524,6 +2524,15 @@ header::after {
   .reputix-how-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
   .reputix-how-actions a { width: 100%; }
 }
+
+/* Respect the operating system's reduced-motion preference across the app. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
