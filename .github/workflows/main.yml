@@ -20,6 +20,8 @@ jobs:
           node-version: 22
       - name: Test AI agent GitHub context safety contract
         run: node --test tests/agent-github-context-contract.test.cjs
+      - name: Test global reduced-motion support
+        run: node --test tests/reduced-motion-css.test.cjs
       - name: Install Playwright
         run: |
           npm install --no-save playwright
