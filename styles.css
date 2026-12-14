@@ -2383,3 +2383,12 @@ select option, select optgroup {
 
 /* Keep the Reputix AI agents admin panel hidden until admin auth is confirmed. */
 #adminAiAgentsPanel[hidden]{display:none!important}
+
+/* Reputix AI floating action: respect OS-level reduced-motion preferences.
+   The control remains visible and usable; only its decorative pulse is removed. */
+@media (prefers-reduced-motion: reduce) {
+  .reputix-ai-fab {
+    animation: none !important;
+    transition: none !important;
+  }
+}
